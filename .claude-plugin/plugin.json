@@ -1,0 +1,26 @@
+{
+  "name": "ar-video-director",
+  "displayName": "AR Video Director",
+  "version": "1.0.0",
+  "description": "End-to-end AI agent skill and Python/Three.js/HyperFrames pipeline for 3D AR talking-head reels with outer-shoulder contour tracking, swirling smoke summon VFX, expressive TTS + locked unison lip-sync, lower-third captions, and SVG logo stroke outros.",
+  "author": {
+    "name": "Naman Srivastava",
+    "url": "https://github.com/namanshri75-cell"
+  },
+  "homepage": "https://github.com/namanshri75-cell/ar-video-director",
+  "repository": "https://github.com/namanshri75-cell/ar-video-director",
+  "license": "MIT",
+  "keywords": [
+    "ar-video",
+    "video-editing",
+    "shoulder-tracking",
+    "threejs",
+    "gsap",
+    "hyperframes",
+    "lip-sync",
+    "elevenlabs",
+    "kokoro-tts",
+    "reels",
+    "ai-agent-skill"
+  ]
+}
