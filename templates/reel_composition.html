@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>AR Video Director — 9:16 Shoulder Angels Reel Template</title>
+<style>
+  /* Put local font files in ./assets/fonts/ so headless renders never hit network fonts */
+  :root {
+    --ink: #0E1A2F; --cobalt: #124391; --royal: #1D63D6;
+    --green: #009750; --emerald: #2EC97A; --red: #DC2626;
+    --ui: system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: #0B1220; font-family: var(--ui); color: #FFFFFF;
+  }
+  .composition { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0B1220; }
+  .clip { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  .footage-vid { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; }
+  #footage-scrim {
+    position: absolute; left: 0; right: 0; top: 1080px; bottom: 0; z-index: 2; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(8,14,28,0) 0%, rgba(8,14,28,0.42) 45%, rgba(8,14,28,0.68) 100%);
+  }
+  #promo-bg {
+    position: absolute; inset: 0; z-index: 5; opacity: 0; pointer-events: none;
+    background: linear-gradient(170deg, #F8FAFD 0%, #EFF6FD 100%);
+  }
+  #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; z-index: 12; pointer-events: none; }
+
+  /* 3D Showcase Cutaway */
+  #sc4-promo { position: absolute; inset: 0; z-index: 16; pointer-events: none; perspective: 1400px; transform-style: preserve-3d; opacity: 0; }
+  #p1-block, #p2-block {
+    position: absolute; left: 118px; right: 202px; top: 282px;
+    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px;
+    transform-style: preserve-3d;
+  }
+  #p2-block { opacity: 0; }
+  .p-head { font-weight: 700; font-size: 56px; line-height: 1.05; color: var(--ink); }
+  #p1-browser { width: 100%; border-radius: 22px; overflow: hidden; border: 2px solid #CBD5E1; background: #FFF; }
+  #p1-browser img, .feat-card img { width: 100%; height: auto; display: block; }
+  .feat-grid { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .feat-card { background: #FFF; border-radius: 20px; padding: 10px; border: 1.5px solid #CBD5E1; }
+
+  /* Custom SVG Brand-Mark Stroke Outro (never generic stars) */
+  #sc6-end {
+    position: absolute; inset: 0; z-index: 24; opacity: 0; pointer-events: none;
+    background: linear-gradient(165deg, #F8FAFD 0%, #EFF6FD 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+    text-align: center; padding: 0 90px;
+  }
+  .w-echo-ring { position: absolute; width: 200px; height: 200px; border-radius: 46px; border: 5px solid var(--emerald); opacity: 0; }
+  .end-brand { font-weight: 700; font-size: 88px; color: var(--ink); }
+  .end-cta { padding: 20px 42px; border-radius: 999px; background: var(--green); color: #FFF; font-weight: 700; font-size: 34px; }
+
+  /* Strictly Lower-Third Captions — never cover face or center showcase */
+  #captions-layer { z-index: 28; pointer-events: none; }
+  .cap-box {
+    position: absolute; left: 96px; right: 170px; top: 1585px;
+    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
+    opacity: 0; visibility: hidden;
+  }
+  .cap-promo { top: 1475px; }
+  .cap-speaker { padding: 5px 18px; border-radius: 999px; font-weight: 700; font-size: 26px; background: #FFF; color: var(--ink); }
+  .sp-red  { background: var(--red); color: #FFF; }
+  .sp-blue { background: var(--royal); color: #FFF; }
+  .sp-duo  { background: linear-gradient(90deg, var(--red) 0%, var(--royal) 100%); color: #FFF; }
+  .cap-text {
+    padding: 12px 22px; border-radius: 20px; background: rgba(11,18,32,0.88);
+    color: #FFF; font-weight: 700; font-size: 34px; line-height: 1.24;
+    border: 1.5px solid rgba(255,255,255,0.24);
+  }
+</style>
+</head>
+<body>
+
+<div class="composition" data-composition-id="main" data-start="0" data-duration="50.00" data-width="1080" data-height="1920" data-fps="30">
+  <!-- TRACK 0: Denoised, Muted, GOP-15 Prepared Clips -->
+  <video id="vid-c1" class="clip footage-vid" src="./assets/footage/clip1_hook.mp4"   data-start="0"       data-duration="2.9667"  data-track-index="0" data-track-kind="video" muted playsinline preload="auto"></video>
+  <video id="vid-c2" class="clip footage-vid" src="./assets/footage/clip2_listen.mp4" data-start="2.9667"  data-duration="15.0667" data-track-index="0" data-track-kind="video" muted playsinline preload="auto"></video>
+  <video id="vid-c3" class="clip footage-vid" src="./assets/footage/clip3_ask.mp4"    data-start="18.0334" data-duration="4.3333"  data-track-index="0" data-track-kind="video" muted playsinline preload="auto"></video>
+  <video id="vid-c4" class="clip footage-vid" src="./assets/footage/clip4_react.mp4"  data-start="37.9667" data-duration="9.2333"  data-track-index="0" data-track-kind="video" muted playsinline preload="auto"></video>
+
+  <!-- TRACK 1: AR WebGL Overlay + 3D Product Cutaway + Brand Outro -->
+  <div id="ar-master" class="clip" data-start="0" data-duration="50.00" data-track-index="1" data-track-kind="graphics" data-layout-allow-overlap="true">
+    <div id="footage-scrim"></div>
+    <div id="promo-bg"></div>
+    <canvas id="gl" width="1080" height="1920"></canvas>
+
+    <div id="sc4-promo">
+      <div id="p1-block">
+        <div class="p-head">Your Brand Solution</div>
+        <div id="p1-browser"><img src="./assets/screens/hero_masked.png" alt="Product Preview" /></div>
+      </div>
+      <div id="p2-block">
+        <div class="feat-grid">
+          <div class="feat-card"><img src="./assets/screens/feat1.png" alt="Feature 1" /></div>
+          <div class="feat-card"><img src="./assets/screens/feat2.png" alt="Feature 2" /></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sc6-end">
+      <div style="position:relative;width:200px;height:200px;display:flex;align-items:center;justify-content:center;">
+        <div id="w-ring-a" class="w-echo-ring"></div>
+        <svg viewBox="0 0 192 192" width="200" height="200">
+          <rect x="4" y="4" width="184" height="184" rx="44" fill="#1D63D6"/>
+          <!-- Replace d="..." with your brand's logo stroke path -->
+          <path id="w-stroke" d="M 53 54 L 76 138 L 96 102 L 116 138 L 139 54" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="320" stroke-dashoffset="320"/>
+        </svg>
+      </div>
+      <div class="end-brand">BrandName</div>
+      <div class="end-cta">Start Free at example.com &rarr;</div>
+    </div>
+  </div>
+
+  <!-- TRACK 2: Lower-Third Captions -->
+  <div id="captions-layer" class="clip" data-start="0" data-duration="50.00" data-track-index="2" data-track-kind="captions" data-layout-allow-overlap="true">
+    <div id="cap-h1" class="cap-box"><span class="cap-speaker">YOU</span><div class="cap-text">Hook line here...</div></div>
+    <div id="cap-r1" class="cap-box"><span class="cap-speaker sp-red">CHARACTER A</span><div class="cap-text">Shortcut suggestion...</div></div>
+    <div id="cap-b1" class="cap-box"><span class="cap-speaker sp-blue">CHARACTER B</span><div class="cap-text">Safe recommendation...</div></div>
+    <div id="cap-uni" class="cap-box"><span class="cap-speaker sp-duo">A + B</span><div class="cap-text">Unison CTA line...</div></div>
+    <div id="cap-h3" class="cap-box"><span class="cap-speaker">YOU</span><div class="cap-text">Wait — both of you together?!</div></div>
+  </div>
+
+  <!-- TRACK 3 & 4: Pre-Mixed Master Audio Stems -->
+  <audio id="voice-master" class="clip" src="./assets/voices/voice_master.wav" data-start="0" data-duration="50.00" data-track-index="3" data-track-kind="audio" volume="0.96"></audio>
+  <audio id="sfx-master"   class="clip" src="./assets/sfx/sfx_master.wav"     data-start="0" data-duration="50.00" data-track-index="4" data-track-kind="audio" volume="0.82"></audio>
+</div>
+
+<script src="./assets/gsap.min.js"></script>
+<script src="./assets/ar_data.js"></script>
+<script type="module">
+  import * as THREE from './assets/three.module.min.js';
+  import { createVoxelCharacter, createSmokeSummonSystem } from './templates/voxel_characters.js';
+
+  const AR = window.AR_DATA;
+  const SCH = AR.schedule;
+  const TR = SCH.turns;
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const rng = mulberry32(20261229);
+
+  const canvas = document.getElementById('gl');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setSize(1080, 1920, false);
+  renderer.setPixelRatio(1);
+
+  const scene = new THREE.Scene();
+  const FOV = 40, CAM_Z = 20;
+  const camera = new THREE.PerspectiveCamera(FOV, 1080 / 1920, 0.1, 100);
+  camera.position.set(0, 0, CAM_Z);
+  const H_WORLD = 2 * CAM_Z * Math.tan((FOV * Math.PI / 180) * 0.5);
+  const W_WORLD = H_WORLD * (1080 / 1920);
+  const screenToWorld = (px, py) => [((px / 1080) - 0.5) * W_WORLD, (0.5 - (py / 1920)) * H_WORLD];
+
+  scene.add(new THREE.AmbientLight(0xFFFFFF, 1.48));
+  const key = new THREE.DirectionalLight(0xFFFFFF, 1.85);
+  key.position.set(4, 10, 14);
+  scene.add(key);
+
+  const leftChar  = createVoxelCharacter('devil');
+  const rightChar = createVoxelCharacter('angel');
+  scene.add(leftChar.root, rightChar.root);
+
+  function getShoulderAnchors(t) {
+    let arr = AR.tracks.clip1_hook, localT = t;
+    if (t >= SCH.SC5_S)      { arr = AR.tracks.clip4_react; localT = t - SCH.SC5_S; }
+    else if (t >= SCH.SC3_S) { arr = AR.tracks.clip3_ask;   localT = t - SCH.SC3_S; }
+    else if (t >= SCH.SC2_S) { arr = AR.tracks.clip2_listen; localT = t - SCH.SC2_S; }
+    const idx = Math.max(0, Math.min(arr.length - 1, Math.round(localT * 30)));
+    return arr[idx];
+  }
+  const sideAnchor = (t, side) => {
+    const a = getShoulderAnchors(t);
+    return side === 'red' ? [a[0], a[1]] : [a[2], a[3]];
+  };
+
+  const smokeSys = createSmokeSummonSystem(scene, rng);
+  smokeSys.addBurst(SCH.SC2_S + 0.22, 'red',  sideAnchor, 'red');
+  smokeSys.addBurst(SCH.SC2_S + 0.36, 'blue', sideAnchor, 'blue');
+  smokeSys.addBurst(SCH.SC5_S + 0.22, 'red',  sideAnchor, 'red');
+  smokeSys.addBurst(SCH.SC5_S + 0.22, 'blue', sideAnchor, 'blue');
+
+  const envSample = (k, relT) => {
+    const arr = AR.envs[k];
+    if (!arr || relT < 0) return 0;
+    const i = Math.floor(relT * 30);
+    return i >= 0 && i < arr.length ? arr[i] : 0;
+  };
+
+  const S = { redScale: 0, blueScale: 0, redBurst: 0, blueBurst: 0 };
+
+  function renderScene(t) {
+    const [lx, ly, rx, ry] = getShoulderAnchors(t);
+    let rAmp = 0, bAmp = 0;
+    if (t >= TR.red1[0] && t <= TR.red1[1]) rAmp = envSample('t1_red', t - TR.red1[0]);
+    if (t >= TR.blue1[0] && t <= TR.blue1[1]) bAmp = envSample('t2_blue', t - TR.blue1[0]);
+    if (t >= TR.unison[0] && t <= TR.unison[1]) {
+      const u = envSample('t5_unison', t - TR.unison[0]);
+      rAmp = u; bAmp = u;
+    }
+    leftChar.update({ t, px: lx, py: ly, scale: S.redScale * 1.04, rotY: 0.22, talkAmp: rAmp, blinkPhase: (Math.sin(t * 2.1) + 1) * 0.5, spawnBurst: S.redBurst, screenToWorld });
+    rightChar.update({ t, px: rx, py: ry, scale: S.blueScale * 1.04, rotY: -0.22, talkAmp: bAmp, blinkPhase: (Math.sin(t * 1.9 + 2) + 1) * 0.5, spawnBurst: S.blueBurst, screenToWorld });
+    smokeSys.update(t, screenToWorld);
+    renderer.render(scene, camera);
+  }
+
+  const tl = gsap.timeline({ paused: true });
+  const _t = tl.time.bind(tl), _p = tl.pause.bind(tl), _s = tl.seek.bind(tl);
+  tl.time  = function(v, s) { const r = arguments.length ? _t(v, s) : _t(); if (arguments.length) renderScene(_t()); return r; };
+  tl.pause = function(a, s) { const r = _p(a, s); renderScene(_t()); return r; };
+  tl.seek  = function(a, s) { const r = _s(a, s); renderScene(_t()); return r; };
+  tl.eventCallback('onUpdate', () => renderScene(tl.time()));
+  gsap.ticker.add(() => renderScene(tl.time()));
+
+  function cueCaption(sel, tStart, tEnd) {
+    tl.set(sel, { visibility: 'visible', opacity: 0, y: 16 }, tStart);
+    tl.to(sel, { opacity: 1, y: 0, duration: 0.16, ease: 'power3.out' }, tStart);
+    tl.to(sel, { opacity: 0, duration: 0.12, ease: 'power2.in' }, tEnd - 0.12);
+    tl.set(sel, { opacity: 0, visibility: 'hidden' }, tEnd);
+  }
+
+  cueCaption('#cap-h1', 0.15, 2.92);
+  tl.fromTo(S, { redScale: 0, redBurst: 0.9 }, { redScale: 1, redBurst: 0, duration: 0.42, ease: 'back.out(2.1)', immediateRender: false }, SCH.SC2_S + 0.22);
+  tl.fromTo(S, { blueScale: 0, blueBurst: 0.9 }, { blueScale: 1, blueBurst: 0, duration: 0.42, ease: 'back.out(2.1)', immediateRender: false }, SCH.SC2_S + 0.36);
+  cueCaption('#cap-r1', TR.red1[0], TR.red1[1]);
+  cueCaption('#cap-b1', TR.blue1[0], TR.blue1[1]);
+
+  tl.to(S, { redScale: 0, blueScale: 0, duration: 0.18 }, SCH.SC4_S - 0.18);
+  tl.set('#sc4-promo', { opacity: 1 }, SCH.SC4_S);
+  tl.to('#promo-bg', { opacity: 1, duration: 0.28 }, SCH.SC4_S);
+  tl.to(['#sc4-promo', '#promo-bg'], { opacity: 0, duration: 0.24 }, SCH.SC5_S - 0.24);
+
+  tl.fromTo(S, { redScale: 0, blueScale: 0, redBurst: 0.9, blueBurst: 0.9 }, { redScale: 1, blueScale: 1, redBurst: 0, blueBurst: 0, duration: 0.44, ease: 'back.out(2.1)', immediateRender: false }, SCH.SC5_S + 0.22);
+  cueCaption('#cap-uni', TR.unison[0], TR.unison[1]);
+  cueCaption('#cap-h3', TR.human3[0], TR.human3[1]);
+
+  tl.to(S, { redScale: 0, blueScale: 0, duration: 0.16 }, SCH.SC6_S - 0.14);
+  tl.to('#sc6-end', { opacity: 1, duration: 0.24 }, SCH.SC6_S - 0.05);
+  tl.fromTo('#w-stroke', { attr: { 'stroke-dashoffset': 320 } }, { attr: { 'stroke-dashoffset': 0 }, duration: 0.48, ease: 'power2.inOut', immediateRender: false }, SCH.SC6_S + 0.02);
+  tl.fromTo('#w-ring-a', { scale: 0.95, opacity: 0.8 }, { scale: 2.3, opacity: 0, duration: 0.56, ease: 'power2.out', immediateRender: false }, SCH.SC6_S + 0.14);
+
+  tl.duration(SCH.TOTAL);
+  renderScene(0);
+  window.__timelines = window.__timelines || {};
+  window.__timelines['main'] = tl;
+</script>
+</body>
+</html>
